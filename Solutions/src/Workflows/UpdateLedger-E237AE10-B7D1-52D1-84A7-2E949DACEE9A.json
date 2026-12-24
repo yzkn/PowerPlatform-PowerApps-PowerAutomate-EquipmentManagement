@@ -41,11 +41,11 @@
           }
         },
         "Aonuma 管理者のメール (ya_aonuma_adminmail)": {
-          "defaultValue": "",
+          "defaultValue": "なし",
           "type": "String",
           "metadata": {
             "schemaName": "ya_aonuma_adminmail",
-            "description": "管理者のいない機器の知らせと、フローが失敗したときの通知の宛先。空なら送らない"
+            "description": "管理者のいない機器の知らせと、フローが失敗したときの通知の宛先。「なし」にすると送らない"
           }
         }
       },
