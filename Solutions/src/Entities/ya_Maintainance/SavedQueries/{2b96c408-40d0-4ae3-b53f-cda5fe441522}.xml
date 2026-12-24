@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{2b96c408-40d0-4ae3-b53f-cda5fe441522}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ya_id" select="1" icon="1" preview="1">
+        <row name="result" id="ya_maintainanceid">
+          <cell name="ya_maintainancedate" width="109" />
+          <cell name="ya_inspector" width="100" />
+          <cell name="ya_maintainancetype" width="100" />
+          <cell name="ya_notes" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ya_maintainance">
+          <attribute name="ya_maintainanceid" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="ya_maintainancedate" />
+          <attribute name="ya_inspector" />
+          <attribute name="ya_maintainancetype" />
+          <attribute name="ya_notes" />
+          <order attribute="ya_maintainancedate" descending="true" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="アクティブなMaintainance" languagecode="1041" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

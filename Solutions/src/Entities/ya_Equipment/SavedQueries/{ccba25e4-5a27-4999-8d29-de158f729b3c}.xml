@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{ccba25e4-5a27-4999-8d29-de158f729b3c}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ya_controlnumber" select="1" icon="1" preview="1">
+        <row name="result" id="ya_equipmentid">
+          <cell name="ya_controlnumber" width="140" />
+          <cell name="ya_productname" width="200" />
+          <cell name="ya_manufacturer" width="140" />
+          <cell name="ya_modelnumber" width="130" />
+          <cell name="ya_currentlocation" width="150" />
+          <cell name="ya_administrator" width="140" />
+          <cell name="ya_nextinspectiondate" width="120" />
+          <cell name="ya_insuranceexpiration" width="120" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ya_equipment">
+          <attribute name="ya_equipmentid" />
+          <attribute name="ya_controlnumber" />
+          <attribute name="ya_productname" />
+          <attribute name="ya_manufacturer" />
+          <attribute name="ya_modelnumber" />
+          <attribute name="ya_currentlocation" />
+          <attribute name="ya_administrator" />
+          <attribute name="ya_nextinspectiondate" />
+          <attribute name="ya_insuranceexpiration" />
+          <order attribute="ya_controlnumber" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="アクティブなEquipments" languagecode="1041" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

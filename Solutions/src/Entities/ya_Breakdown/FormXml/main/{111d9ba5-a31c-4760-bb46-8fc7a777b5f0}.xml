@@ -1,0 +1,252 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{111d9ba5-a31c-4760-bb46-8fc7a777b5f0}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{19deda82-73d6-46c7-8c41-c69fdf9dc593}" IsUserDefined="1" name="General">
+          <labels>
+            <label description="全般" languagecode="1041" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="General_section_4" id="1d36ddc1-7e6c-4073-a1e6-02a2f15014ff" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1111" labelwidth="115">
+                  <labels>
+                    <label description="新しいセクション" languagecode="1041" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{1eb1b6e7-82d7-4db4-ad25-f75b21c8214b}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Equipment" languagecode="1041" />
+                        </labels>
+                        <control id="ya_equipment" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ya_equipment" disabled="false" />
+                      </cell>
+                      <cell showlabel="false" locklevel="0" id="{eb3c143f-4da4-4206-a5c0-9fadacb59966}">
+                        <labels>
+                          <label description="" languagecode="1041" />
+                        </labels>
+                      </cell>
+                      <cell showlabel="false" locklevel="0" id="{5df62fbb-ed9a-4fb4-a65d-2779a0fdccd2}">
+                        <labels>
+                          <label description="" languagecode="1041" />
+                        </labels>
+                      </cell>
+                      <cell showlabel="false" locklevel="0" id="{c2366e54-4b76-4282-9cc0-73adf0d639fb}">
+                        <labels>
+                          <label description="" languagecode="1041" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section showlabel="true" showbar="false" IsUserDefined="0" id="{73d35076-51b3-4e44-ab40-a1b1004286ca}" columns="1111" name="Breakdown">
+                  <labels>
+                    <label description="故障" languagecode="1041" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{b8ee2f91-2ae6-4608-9e68-dd64cac3fc2a}" visible="false">
+                        <labels>
+                          <label description="ID" languagecode="1041" />
+                        </labels>
+                        <control id="ya_id" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ya_id" />
+                      </cell>
+                      <cell locklevel="0" id="{d57524ed-7788-46bb-a32e-ecaa22a12040}">
+                        <labels>
+                          <label description="" languagecode="1041" />
+                        </labels>
+                      </cell>
+                      <cell locklevel="0" id="{f4496935-33cf-4034-8fb1-90cdd3484d45}">
+                        <labels>
+                          <label description="" languagecode="1041" />
+                        </labels>
+                      </cell>
+                      <cell locklevel="0" id="{6bb2dd54-98c6-4e17-80ce-e7b79448d563}">
+                        <labels>
+                          <label description="" languagecode="1041" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2c4ae539-52e2-4afe-b143-24e4341eaca5}" colspan="1" rowspan="1" visible="false">
+                        <labels>
+                          <label description="所有者" languagecode="1041" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                      <cell locklevel="0" id="{078f681e-8e56-4936-b413-58a6951cdeac}">
+                        <labels>
+                          <label description="" languagecode="1041" />
+                        </labels>
+                      </cell>
+                      <cell locklevel="0" id="{2b00c293-30ff-417d-b59e-f517faed3406}">
+                        <labels>
+                          <label description="" languagecode="1041" />
+                        </labels>
+                      </cell>
+                      <cell locklevel="0" id="{e01d5f96-1b8e-4e7b-acef-a711c8210989}">
+                        <labels>
+                          <label description="" languagecode="1041" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b1d7c9bc-ecf0-429e-9d7d-d0436a2aeb1f}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="故障発生年月日" languagecode="1041" />
+                        </labels>
+                        <control id="ya_failureoccurrencedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ya_failureoccurrencedate" disabled="false" />
+                      </cell>
+                      <cell locklevel="0" id="{1f3d61a5-fc12-4eb8-876a-59086bfb4d64}">
+                        <labels>
+                          <label description="" languagecode="1041" />
+                        </labels>
+                      </cell>
+                      <cell locklevel="0" id="{70bd6c37-6b19-4e38-9696-42b800048180}">
+                        <labels>
+                          <label description="" languagecode="1041" />
+                        </labels>
+                      </cell>
+                      <cell locklevel="0" id="{1a230898-d094-48d4-9261-5f786a535123}">
+                        <labels>
+                          <label description="" languagecode="1041" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6ec2c0f3-3a6c-4016-bd33-7d556518c079}" locklevel="0" colspan="4" rowspan="4">
+                        <labels>
+                          <label description="故障内容" languagecode="1041" />
+                        </labels>
+                        <control id="ya_troublecontent" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="ya_troublecontent" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row>
+                      <cell id="{c5c85d93-2e5f-4956-976d-8cf6de546c33}" locklevel="0" colspan="4" rowspan="1">
+                        <labels>
+                          <label description="応急処置" languagecode="1041" />
+                        </labels>
+                        <control id="ya_quickfix" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="ya_quickfix" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="General_section_3" id="3d7ec304-c31d-4026-a43f-b948ab8366ca" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1111" labelwidth="115">
+                  <labels>
+                    <label description="修理" languagecode="1041" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{75afc22c-c9c8-4153-90be-16af954d1c97}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="修理年月日" languagecode="1041" />
+                        </labels>
+                        <control id="ya_repairdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ya_repairdate" disabled="false" />
+                      </cell>
+                      <cell id="{ab3417fd-5fe7-42cb-bdcf-56e5d9d760f4}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="修理費用" languagecode="1041" />
+                        </labels>
+                        <control id="ya_repaircost" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="ya_repaircost" disabled="false" />
+                      </cell>
+                      <cell showlabel="false" locklevel="0" id="{0cf7f896-ca24-4cec-9aba-a623b87aafaf}">
+                        <labels>
+                          <label description="" languagecode="1041" />
+                        </labels>
+                      </cell>
+                      <cell showlabel="false" locklevel="0" id="{1b03d996-1364-44b5-b6c4-a2aed48cd786}">
+                        <labels>
+                          <label description="" languagecode="1041" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{693fdb7f-21ec-4ba3-a728-863addec5b1c}" locklevel="0" colspan="4" rowspan="4">
+                        <labels>
+                          <label description="修理内容" languagecode="1041" />
+                        </labels>
+                        <control id="ya_repaircontent" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="ya_repaircontent" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row>
+                      <cell id="{94d06952-dc2f-4cb6-8921-814b5062367e}" locklevel="0" colspan="4" rowspan="1">
+                        <labels>
+                          <label description="修理部品" languagecode="1041" />
+                        </labels>
+                        <control id="ya_repairparts" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="ya_repairparts" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{53958b7e-f9c4-421b-a434-d356c8c32459}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{e3c51300-64a8-4f26-afdb-c96cb826b4ab}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+            <cell id="{7f47d6b0-de1b-40cc-9d21-58336bb10595}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+            <cell id="{1d527364-0c07-417b-aa38-b370d97c9782}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{79ecf796-82b4-4ece-b30a-91b941b33130}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{8f046329-964c-4916-afa1-775bc976442a}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+            <cell id="{b0666c18-ecae-408b-b860-5de784342ce6}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+            <cell id="{425a317a-d1cc-4a1a-b00c-d7daa00efc7a}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="情報" languagecode="1041" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="このエンティティ用のフォームです。" languagecode="1041" />
+    </Descriptions>
+  </systemform>
+</forms>
