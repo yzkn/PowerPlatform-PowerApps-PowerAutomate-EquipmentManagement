@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{82f7c09e-7be0-5102-9faf-2a8e4c19cf57}</savedqueryid>
+    <layoutxml><grid name="resultset" jump="ya_controlnumber" select="1" icon="1" preview="1"><row name="result" id="ya_equipmentid">
+      <cell name="ya_repaircosttotal" width="120" /><cell name="ya_breakdowncount" width="110" /><cell name="ya_purchaseprice" width="110" /><cell name="ya_controlnumber" width="140" /><cell name="ya_productname" width="200" /><cell name="ya_manufacturer" width="140" /><cell name="ya_modelnumber" width="130" /><cell name="ya_currentlocation" width="150" /><cell name="ya_administrator" width="140" />
+    </row></grid></layoutxml>
+    <querytype>0</querytype>
+    <fetchxml><fetch version="1.0" mapping="logical"><entity name="ya_equipment">
+      <attribute name="ya_equipmentid" /><attribute name="ya_repaircosttotal" /><attribute name="ya_breakdowncount" /><attribute name="ya_purchaseprice" /><attribute name="ya_controlnumber" /><attribute name="ya_productname" /><attribute name="ya_manufacturer" /><attribute name="ya_modelnumber" /><attribute name="ya_currentlocation" /><attribute name="ya_administrator" />
+      <filter type="and"><condition attribute="statecode" operator="eq" value="0" /></filter>
+      <order attribute="ya_repaircosttotal" descending="true" />
+    </entity></fetch></fetchxml>
+    <IntroducedVersion>1.1.0.0</IntroducedVersion>
+    <LocalizedNames><LocalizedName description="修理費の多い順" languagecode="1041" /></LocalizedNames>
+  </savedquery>
+</savedqueries>

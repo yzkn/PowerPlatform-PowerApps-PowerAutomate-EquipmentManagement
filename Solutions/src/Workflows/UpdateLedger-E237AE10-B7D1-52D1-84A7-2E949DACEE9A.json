@@ -1,0 +1,509 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ya_aonuma_dataverse"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ya_aonuma_office365"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "Aonuma 期限を知らせる日数 (ya_aonuma_noticedays)": {
+          "defaultValue": 30,
+          "type": "Int",
+          "metadata": {
+            "schemaName": "ya_aonuma_noticedays",
+            "description": "次回の点検日と保険の満期日の何日前から、管理者に知らせるか"
+          }
+        },
+        "Aonuma 管理者のメール (ya_aonuma_adminmail)": {
+          "defaultValue": "なし",
+          "type": "String",
+          "metadata": {
+            "schemaName": "ya_aonuma_adminmail",
+            "description": "管理者のいない機器の知らせと、フローが失敗したときの通知の宛先。「なし」にすると送らない"
+          }
+        }
+      },
+      "triggers": {
+        "毎日 7 時": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "Tokyo Standard Time",
+            "schedule": {
+              "hours": [
+                "7"
+              ],
+              "minutes": [
+                0
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "台帳の更新と期限の通知の処理": {
+          "runAfter": {},
+          "type": "Scope",
+          "actions": {
+            "今日": {
+              "runAfter": {},
+              "type": "Compose",
+              "inputs": "@formatDateTime(convertTimeZone(utcNow(), 'UTC', 'Tokyo Standard Time'), 'yyyy-MM-dd')"
+            },
+            "知らせる期限": {
+              "runAfter": {
+                "今日": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@addDays(outputs('今日'), parameters('Aonuma 期限を知らせる日数 (ya_aonuma_noticedays)'), 'yyyy-MM-dd')"
+            },
+            "点検の記録": {
+              "runAfter": {
+                "知らせる期限": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "ya_maintainances",
+                  "fetchXml": "<fetch aggregate=\"true\"><entity name=\"ya_maintainance\"><attribute name=\"ya_maintainancedate\" alias=\"last\" aggregate=\"max\" /><attribute name=\"ya_equipment\" alias=\"eq\" groupby=\"true\" /><filter><condition attribute=\"statecode\" operator=\"eq\" value=\"0\" /><condition attribute=\"ya_equipment\" operator=\"not-null\" /><condition attribute=\"ya_maintainancedate\" operator=\"not-null\" /><condition attribute=\"ya_maintainancedate\" operator=\"on-or-before\" value=\"@{outputs('今日')}\" /></filter></entity></fetch>"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "保険の記録": {
+              "runAfter": {
+                "点検の記録": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "ya_insurances",
+                  "fetchXml": "<fetch aggregate=\"true\"><entity name=\"ya_insurance\"><attribute name=\"ya_expirationdate\" alias=\"last\" aggregate=\"max\" /><attribute name=\"ya_equipment\" alias=\"eq\" groupby=\"true\" /><filter><condition attribute=\"statecode\" operator=\"eq\" value=\"0\" /><condition attribute=\"ya_equipment\" operator=\"not-null\" /><condition attribute=\"ya_expirationdate\" operator=\"not-null\" /></filter></entity></fetch>"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "今日の設置場所": {
+              "runAfter": {
+                "保険の記録": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "ya_locations",
+                  "$select": "ya_name,_ya_equipment_value",
+                  "$filter": "statecode eq 0 and _ya_equipment_value ne null and (ya_startdate eq null or ya_startdate le @{outputs('今日')}) and (ya_enddate eq null or ya_enddate ge @{outputs('今日')})",
+                  "$orderby": "ya_startdate desc,createdon desc"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "機器の台帳": {
+              "runAfter": {
+                "今日の設置場所": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "ya_equipments",
+                  "$select": "ya_lastinspectiondate,ya_nextinspectiondate,ya_insuranceexpiration,ya_currentlocation,ya_inspectioninterval,ya_operationstartdate,ya_installationdate",
+                  "$filter": "statecode eq 0"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "機器ごと": {
+              "runAfter": {
+                "機器の台帳": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Foreach",
+              "foreach": "@outputs('機器の台帳')?['body/value']",
+              "runtimeConfiguration": {
+                "concurrency": {
+                  "repetitions": 20
+                }
+              },
+              "actions": {
+                "機器の点検": {
+                  "runAfter": {},
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@outputs('点検の記録')?['body/value']",
+                    "where": "@equals(item()?['eq'], items('機器ごと')?['ya_equipmentid'])"
+                  }
+                },
+                "点検した日": {
+                  "runAfter": {
+                    "機器の点検": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@if(empty(body('機器の点検')), null, formatDateTime(first(body('機器の点検'))?['last'], 'yyyy-MM-dd'))"
+                },
+                "次の点検の日": {
+                  "runAfter": {
+                    "点検した日": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@if(or(equals(coalesce(items('機器ごと')?['ya_inspectioninterval'], 0), 0), empty(coalesce(outputs('点検した日'), items('機器ごと')?['ya_operationstartdate'], items('機器ごと')?['ya_installationdate']))), null, addToTime(coalesce(outputs('点検した日'), items('機器ごと')?['ya_operationstartdate'], items('機器ごと')?['ya_installationdate']), items('機器ごと')?['ya_inspectioninterval'], 'Month', 'yyyy-MM-dd'))"
+                },
+                "機器の保険": {
+                  "runAfter": {},
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@outputs('保険の記録')?['body/value']",
+                    "where": "@equals(item()?['eq'], items('機器ごと')?['ya_equipmentid'])"
+                  }
+                },
+                "満期の日": {
+                  "runAfter": {
+                    "機器の保険": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@if(empty(body('機器の保険')), null, formatDateTime(first(body('機器の保険'))?['last'], 'yyyy-MM-dd'))"
+                },
+                "機器の場所": {
+                  "runAfter": {},
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@outputs('今日の設置場所')?['body/value']",
+                    "where": "@equals(item()?['_ya_equipment_value'], items('機器ごと')?['ya_equipmentid'])"
+                  }
+                },
+                "いまの場所": {
+                  "runAfter": {
+                    "機器の場所": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@first(body('機器の場所'))?['ya_name']"
+                },
+                "変わったか": {
+                  "runAfter": {
+                    "次の点検の日": [
+                      "Succeeded"
+                    ],
+                    "満期の日": [
+                      "Succeeded"
+                    ],
+                    "いまの場所": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "If",
+                  "expression": {
+                    "or": [
+                      {
+                        "not": {
+                          "equals": [
+                            "@coalesce(items('機器ごと')?['ya_lastinspectiondate'], '')",
+                            "@coalesce(outputs('点検した日'), '')"
+                          ]
+                        }
+                      },
+                      {
+                        "not": {
+                          "equals": [
+                            "@coalesce(items('機器ごと')?['ya_nextinspectiondate'], '')",
+                            "@coalesce(outputs('次の点検の日'), '')"
+                          ]
+                        }
+                      },
+                      {
+                        "not": {
+                          "equals": [
+                            "@coalesce(items('機器ごと')?['ya_insuranceexpiration'], '')",
+                            "@coalesce(outputs('満期の日'), '')"
+                          ]
+                        }
+                      },
+                      {
+                        "not": {
+                          "equals": [
+                            "@coalesce(items('機器ごと')?['ya_currentlocation'], '')",
+                            "@coalesce(outputs('いまの場所'), '')"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "actions": {
+                    "機器を更新する": {
+                      "runAfter": {},
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateOnlyRecord",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "ya_equipments",
+                          "recordId": "@items('機器ごと')?['ya_equipmentid']",
+                          "item/ya_lastinspectiondate": "@outputs('点検した日')",
+                          "item/ya_nextinspectiondate": "@outputs('次の点検の日')",
+                          "item/ya_insuranceexpiration": "@outputs('満期の日')",
+                          "item/ya_currentlocation": "@outputs('いまの場所')"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {}
+                  }
+                }
+              }
+            },
+            "月曜か": {
+              "runAfter": {
+                "機器ごと": [
+                  "Succeeded"
+                ]
+              },
+              "type": "If",
+              "expression": {
+                "equals": [
+                  "@dayOfWeek(outputs('今日'))",
+                  1
+                ]
+              },
+              "actions": {
+                "期限の近い機器": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "ListRecords",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "ya_equipments",
+                      "$select": "ya_controlnumber,ya_productname,ya_nextinspectiondate,ya_insuranceexpiration",
+                      "$filter": "statecode eq 0 and (ya_nextinspectiondate le @{outputs('知らせる期限')} or ya_insuranceexpiration le @{outputs('知らせる期限')})",
+                      "$expand": "ya_Administrator($select=internalemailaddress)",
+                      "$orderby": "ya_controlnumber"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "宛先の一覧": {
+                  "runAfter": {
+                    "期限の近い機器": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@outputs('期限の近い機器')?['body/value']",
+                    "select": "@toLower(coalesce(item()?['ya_Administrator']?['internalemailaddress'], parameters('Aonuma 管理者のメール (ya_aonuma_adminmail)'), ''))"
+                  }
+                },
+                "重複を除いた宛先": {
+                  "runAfter": {
+                    "宛先の一覧": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@union(body('宛先の一覧'), body('宛先の一覧'))",
+                    "where": "@contains(item(), '@')"
+                  }
+                },
+                "宛先ごと": {
+                  "runAfter": {
+                    "重複を除いた宛先": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Foreach",
+                  "foreach": "@body('重複を除いた宛先')",
+                  "runtimeConfiguration": {
+                    "concurrency": {
+                      "repetitions": 1
+                    }
+                  },
+                  "actions": {
+                    "この人の機器": {
+                      "runAfter": {},
+                      "type": "Query",
+                      "inputs": {
+                        "from": "@outputs('期限の近い機器')?['body/value']",
+                        "where": "@equals(toLower(coalesce(item()?['ya_Administrator']?['internalemailaddress'], parameters('Aonuma 管理者のメール (ya_aonuma_adminmail)'), '')), items('宛先ごと'))"
+                      }
+                    },
+                    "機器の一覧": {
+                      "runAfter": {
+                        "この人の機器": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Select",
+                      "inputs": {
+                        "from": "@body('この人の機器')",
+                        "select": "@concat('<li>', replace(replace(coalesce(item()?['ya_controlnumber'], ''), '&', '&amp;'), '<', '&lt;'), ' ', replace(replace(coalesce(item()?['ya_productname'], ''), '&', '&amp;'), '<', '&lt;'), if(or(empty(item()?['ya_nextinspectiondate']), greater(coalesce(item()?['ya_nextinspectiondate'], '9999-12-31'), outputs('知らせる期限'))), '', concat('<br>次回の点検日: ', item()?['ya_nextinspectiondate'], if(less(item()?['ya_nextinspectiondate'], outputs('今日')), ' (期限を過ぎています)', ''))), if(or(empty(item()?['ya_insuranceexpiration']), greater(coalesce(item()?['ya_insuranceexpiration'], '9999-12-31'), outputs('知らせる期限'))), '', concat('<br>保険の満期日: ', item()?['ya_insuranceexpiration'], if(less(item()?['ya_insuranceexpiration'], outputs('今日')), ' (期限を過ぎています)', ''))), '</li>')"
+                      }
+                    },
+                    "期限を知らせる": {
+                      "runAfter": {
+                        "機器の一覧": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_office365",
+                          "operationId": "SendEmailV2",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                        },
+                        "parameters": {
+                          "emailMessage/To": "@items('宛先ごと')",
+                          "emailMessage/Subject": "[機器台帳] 期限の近い機器が @{length(body('この人の機器'))} 台あります",
+                          "emailMessage/Body": "<p>点検または保険の更新の期限が近い機器です。終わったら、機器台帳に点検または保険を記録してください。</p><ul>@{join(body('機器の一覧'), '')}</ul>"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            }
+          }
+        },
+        "失敗したときの処理": {
+          "runAfter": {
+            "台帳の更新と期限の通知の処理": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "type": "Scope",
+          "actions": {
+            "管理者のメールがあるとき": {
+              "runAfter": {},
+              "type": "If",
+              "expression": {
+                "contains": [
+                  "@parameters('Aonuma 管理者のメール (ya_aonuma_adminmail)')",
+                  "@@"
+                ]
+              },
+              "actions": {
+                "管理者に通知する": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                    },
+                    "parameters": {
+                      "emailMessage/To": "@parameters('Aonuma 管理者のメール (ya_aonuma_adminmail)')",
+                      "emailMessage/Subject": "[Aonuma] 台帳の更新と期限の通知に失敗しました",
+                      "emailMessage/Body": "<p>フロー「台帳の更新と期限の通知」の実行に失敗しました。</p><p><a href=\"https://make.powerautomate.com/environments/@{workflow()?['tags']?['environmentName']}/flows/@{workflow()?['name']}/runs/@{workflow()?['run']?['name']}\">実行の詳細</a></p>"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            },
+            "失敗で終了する": {
+              "runAfter": {
+                "管理者のメールがあるとき": [
+                  "Succeeded",
+                  "Failed",
+                  "TimedOut",
+                  "Skipped"
+                ]
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "message": "台帳の更新と期限の通知に失敗しました"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

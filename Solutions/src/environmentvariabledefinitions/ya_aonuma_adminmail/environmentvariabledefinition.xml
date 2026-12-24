@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="ya_aonuma_adminmail">
+  <defaultvalue>なし</defaultvalue>
+  <description default="管理者のいない機器の知らせと、フローが失敗したときの通知の宛先。「なし」にすると送らない">
+    <label description="管理者のいない機器の知らせと、フローが失敗したときの通知の宛先。「なし」にすると送らない" languagecode="1041" />
+  </description>
+  <displayname default="Aonuma 管理者のメール">
+    <label description="Aonuma 管理者のメール" languagecode="1041" />
+  </displayname>
+  <introducedversion>1.1.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>
